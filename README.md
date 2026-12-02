@@ -1,542 +1,337 @@
-# Ex.No.6 – AI-Assisted Programming and Debugging
+# EXP 5: Comparing Prompting Techniques Through Engineering Problem-Solving Scenarios
 
-### **REGISTER NUMBER:** 212225100018
+## REGISTER NUMBER: 212225100018
+
+## PROJECT TITLE
+
+**Smart Crop Advisory System for Small and Marginal Farmers**
 
 ## AIM
 
-To write and implement Python code that integrates with multiple AI tools to automate API interactions, compare generated outputs, and generate actionable insights. To experiment with Persona Pattern prompting for programming applications, generate Python, C, and Java programs, identify bugs, optimize code, explain time complexity, and generate unit tests.
+To compare different prompting techniques and evaluate their effectiveness in solving real-world engineering problems by using a problem selected from an engineering project. The responses are evaluated based on relevance, accuracy, completeness, clarity, feasibility, and usefulness.
 
 ## AI TOOLS REQUIRED
 
 1. ChatGPT
 2. Google Gemini
 3. Claude AI
-4. Python
-5. VS Code
 
-## USE CASE: SMART CROP ADVISORY SYSTEM
+## EXPERIMENT OVERVIEW
 
-### Explanation
+In this experiment, a real-world engineering problem is selected from the Smart Crop Advisory System project. The same problem is given to AI tools using different prompting techniques.
 
-A Smart Crop Advisory System uses Artificial Intelligence and Machine Learning to help farmers select suitable crops based on soil nutrients and environmental conditions.
+The generated responses are compared to understand how different prompting techniques affect the quality, accuracy, and depth of AI-generated solutions.
 
-In this experiment, an AI-based programming assistant is used to generate programs in Python, C, and Java. The programs calculate the average of Nitrogen, Phosphorus, and Potassium values and classify the nutrient index as Low, Medium, or High.
+# Procedure
 
-## PROCEDURE
+## STEP 1 – SELECT THE ENGINEERING PROBLEM
 
-### 1. Persona Pattern for Programming
+**Project Title:** Smart Crop Advisory System for Small and Marginal Farmers.
 
-**Definition:**
+**Problem Statement:**
 
-Persona Pattern is a prompting technique in which an AI model is assigned a specific professional role, such as Python Developer, C Programmer, or Java Developer, to generate responses according to that role.
+Small and marginal farmers face difficulties in selecting suitable crops due to changes in soil conditions, rainfall, temperature, humidity, and nutrient availability. Traditional crop selection methods may lead to poor productivity and financial losses.
 
-**Prompt:**
+There is a need for an intelligent system that analyzes soil and weather conditions and recommends suitable crops using Artificial Intelligence and Machine Learning.
 
-"Act as an experienced software programmer. Develop a Crop Nutrient Analysis Program that accepts Nitrogen, Phosphorus, and Potassium values, calculates their average, and displays the nutrient index as Low, Medium, or High. Generate the program in Python, C, and Java. Explain the code and identify possible bugs."
+**Selected Engineering Scenario:**
 
-**Generated Output:**
+Develop an AI-based Smart Crop Advisory System that analyzes soil nutrients such as Nitrogen, Phosphorus, Potassium, soil pH, temperature, humidity, and rainfall to recommend the most suitable crops to farmers.
 
-The AI model understands the programmer role and generates programs in three programming languages. The programs accept three nutrient values, calculate their average, and classify the result into Low, Medium, or High categories.
-
-**Applications:**
-
-1. Generating programs in different languages.
-2. Developing software applications.
-3. Solving programming problems.
-4. Creating application prototypes.
-
-**Benefits:**
-
-1. Generates role-specific code.
-2. Saves development time.
-3. Provides programming guidance.
-4. Helps beginners understand coding concepts.
-
-### 2. Python Code Generation Using AI
+## STEP 2 – WRITE THE BASE PROMPT
 
 **Definition:**
 
-Python Code Generation is the process of using an AI model to generate Python programs based on a given problem statement or instruction.
+A Base Prompt is a simple instruction that describes the problem without using advanced prompting techniques or detailed instructions.
 
-**Prompt:**
+**Base Prompt:**
 
-"Act as a Python Developer. Write a Python program to accept Nitrogen, Phosphorus, and Potassium values, calculate their average, and classify the nutrient index as Low, Medium, or High. Include input validation."
+"Develop a Smart Crop Advisory System that helps farmers select suitable crops based on soil nutrients and weather conditions."
 
 **Generated Output:**
 
-```python
-def analyze_nutrients(n, p, k):
+A Smart Crop Advisory System can be developed using Machine Learning algorithms. It collects soil and weather information and analyzes the data to recommend suitable crops.
 
-    if min(n, p, k) < 0:
-        raise ValueError("Values cannot be negative")
+The system considers nitrogen, phosphorus, potassium, soil pH, temperature, humidity, and rainfall. A machine learning model predicts suitable crops based on these parameters and displays recommendations to farmers.
 
-    avg = (n + p + k) / 3
+## STEP 3 – APPLY DIFFERENT PROMPTING TECHNIQUES
 
-    if avg < 30:
-        status = "Low"
-    elif avg < 60:
-        status = "Medium"
-    else:
-        status = "High"
-
-    return avg, status
-
-
-n = float(input("Enter Nitrogen: "))
-p = float(input("Enter Phosphorus: "))
-k = float(input("Enter Potassium: "))
-
-try:
-    avg, status = analyze_nutrients(n, p, k)
-    print("Average:", avg)
-    print("Nutrient Index:", status)
-
-except ValueError as e:
-    print("Error:", e)
-```
-
-**Sample Output:**
-
-```text
-Enter Nitrogen: 40
-Enter Phosphorus: 50
-Enter Potassium: 60
-
-Average: 50.0
-Nutrient Index: Medium
-```
-
-**Applications:**
-
-1. Data analysis applications.
-2. Machine learning development.
-3. Agricultural software development.
-4. Automation applications.
-
-**Benefits:**
-
-1. Simple and readable code.
-2. Reduces programming effort.
-3. Easy to modify and maintain.
-4. Supports rapid application development.
-
-### 3. C Code Generation Using AI
+### Technique 1 – Straightforward Prompting
 
 **Definition:**
 
-C Code Generation uses an AI model to create C programs based on specific programming requirements. It helps programmers develop structured and efficient programs.
+Straightforward Prompting provides a direct and simple instruction to an AI model to generate a specific solution.
 
 **Prompt:**
 
-"Act as an experienced C Programmer. Write a C program to accept three NPK values, calculate their average, and classify the result as Low, Medium, or High. Include input validation."
+"Suggest an AI-based method to recommend suitable crops using soil nutrients, temperature, humidity, rainfall, and soil pH. Explain the working process and suitable machine learning algorithms."
 
 **Generated Output:**
 
-```c
-#include <stdio.h>
+An AI-based crop recommendation system can use the Random Forest classification algorithm to predict suitable crops.
 
-int main() {
+Working process:
 
-    float n, p, k, avg;
+1. Collect soil and weather data.
+2. Preprocess the collected dataset.
+3. Extract important features.
+4. Train a Random Forest model.
+5. Predict suitable crops.
+6. Display crop recommendations to farmers.
 
-    printf("Enter Nitrogen: ");
-    if (scanf("%f", &n) != 1)
-        return 1;
-
-    printf("Enter Phosphorus: ");
-    if (scanf("%f", &p) != 1)
-        return 1;
-
-    printf("Enter Potassium: ");
-    if (scanf("%f", &k) != 1)
-        return 1;
-
-    if (n < 0 || p < 0 || k < 0) {
-        printf("Invalid values");
-        return 1;
-    }
-
-    avg = (n + p + k) / 3;
-
-    printf("Average: %.2f\n", avg);
-
-    if (avg < 30)
-        printf("Nutrient Index: Low");
-    else if (avg < 60)
-        printf("Nutrient Index: Medium");
-    else
-        printf("Nutrient Index: High");
-
-    return 0;
-}
-```
-
-**Sample Output:**
-
-```text
-Enter Nitrogen: 40
-Enter Phosphorus: 50
-Enter Potassium: 60
-
-Average: 50.00
-Nutrient Index: Medium
-```
-
-**Applications:**
-
-1. Embedded system programming.
-2. Industrial applications.
-3. System-level programming.
-4. Agricultural monitoring systems.
-
-**Benefits:**
-
-1. Generates structured C programs.
-2. Helps identify syntax errors.
-3. Supports efficient programming.
-4. Improves understanding of C concepts.
-
-### 4. Java Code Generation Using AI
+### Technique 2 – Few-shot Prompting
 
 **Definition:**
 
-Java Code Generation is the process of using an AI model to create Java programs based on given instructions and application requirements.
+Few-shot Prompting provides a few examples to the AI model so that it understands the expected input and output format.
 
 **Prompt:**
 
-"Act as a Java Developer. Create a Java program that accepts three NPK values, calculates their average, and displays the nutrient index as Low, Medium, or High. Include validation and exception handling."
+"Develop a crop recommendation system using the following examples.
+
+Example 1:
+Input: High nitrogen, moderate phosphorus, high rainfall.
+Output: Recommend a suitable crop based on the complete soil and weather conditions.
+
+Example 2:
+Input: Low nitrogen, moderate potassium, low rainfall.
+Output: Recommend a suitable crop based on the complete soil and weather conditions.
+
+Now design a machine learning-based crop recommendation system that accepts nitrogen, phosphorus, potassium, temperature, humidity, rainfall, and pH as input. Explain the algorithm and prediction process."
 
 **Generated Output:**
 
-```java
-import java.util.Scanner;
+A crop recommendation system can be developed using a Random Forest classifier.
 
-public class CropAnalysis {
+1. Collect agricultural datasets.
+2. Use the seven input features.
+3. Clean and preprocess the data.
+4. Train the Random Forest classification model.
+5. Evaluate the model using test data.
+6. Predict the suitable crop based on new input values.
 
-    public static void main(String[] args) {
+The model should use actual agricultural training data to produce reliable recommendations.
 
-        Scanner sc = new Scanner(System.in);
-
-        try {
-            System.out.print("Enter Nitrogen: ");
-            double n = sc.nextDouble();
-
-            System.out.print("Enter Phosphorus: ");
-            double p = sc.nextDouble();
-
-            System.out.print("Enter Potassium: ");
-            double k = sc.nextDouble();
-
-            if (n < 0 || p < 0 || k < 0) {
-                throw new IllegalArgumentException(
-                    "Values cannot be negative");
-            }
-
-            double avg = (n + p + k) / 3;
-
-            System.out.println("Average: " + avg);
-
-            if (avg < 30)
-                System.out.println("Nutrient Index: Low");
-            else if (avg < 60)
-                System.out.println("Nutrient Index: Medium");
-            else
-                System.out.println("Nutrient Index: High");
-
-        } catch (Exception e) {
-            System.out.println("Invalid input: " + e.getMessage());
-        }
-
-        sc.close();
-    }
-}
-```
-
-**Sample Output:**
-
-```text
-Enter Nitrogen: 40
-Enter Phosphorus: 50
-Enter Potassium: 60
-
-Average: 50.0
-Nutrient Index: Medium
-```
-
-**Applications:**
-
-1. Desktop application development.
-2. Enterprise software development.
-3. Web application development.
-4. Agricultural information systems.
-
-**Benefits:**
-
-1. Supports object-oriented programming.
-2. Provides structured code.
-3. Helps with exception handling.
-4. Improves code reusability.
-
-### 5. Identifying Bugs and Debugging
+### Technique 3 – Persona Pattern
 
 **Definition:**
 
-Debugging is the process of identifying, analyzing, and correcting errors in a program to ensure that it works correctly.
+Persona Pattern assigns a specific professional role to the AI model to generate responses from that expert's perspective.
 
 **Prompt:**
 
-"Act as a Software Debugging Engineer. Analyze the generated Crop Nutrient Analysis program. Identify possible errors, explain why they occur, and provide corrected code."
+"Act as an experienced Agricultural Data Scientist and Machine Learning Engineer. Design a Smart Crop Advisory System for small and marginal farmers. Explain the dataset requirements, preprocessing methods, machine learning algorithm, model evaluation, and deployment approach. Consider affordability and ease of use for farmers."
 
 **Generated Output:**
 
-Possible errors identified:
+As an Agricultural Data Scientist, I recommend developing the system using Python and Machine Learning.
 
-1. Negative nutrient values may produce incorrect results.
-2. Non-numeric inputs may cause runtime errors.
-3. Incorrect conditions may produce wrong classifications.
-4. Missing input validation may affect program reliability.
+**Recommended technologies:**
 
-**Corrective Measures:**
+1. Python – Programming language.
+2. Pandas and NumPy – Data preprocessing.
+3. Scikit-learn – Machine learning model development.
+4. Random Forest – Crop classification.
+5. Flask – Web application development.
+6. HTML and CSS – User interface.
+7. MySQL – Database management.
 
-1. Validate all input values.
-2. Handle invalid data using exception handling.
-3. Check classification conditions carefully.
-4. Test the program with different inputs.
+The system should provide simple crop recommendations through a user-friendly interface. It should also support regional languages to improve accessibility for farmers.
 
-**Applications:**
-
-1. Software testing.
-2. Error identification.
-3. Program maintenance.
-4. Application development.
-
-**Benefits:**
-
-1. Improves program reliability.
-2. Reduces runtime errors.
-3. Helps find logical mistakes.
-4. Improves software quality.
-
-### 6. Code Optimization
+### Technique 4 – Chain of Thought / Step-by-Step Prompting
 
 **Definition:**
 
-Code Optimization is the process of improving the structure and efficiency of a program without changing its expected functionality.
+This prompting technique asks the AI model to organize a complex problem into smaller steps and explain the solution in a structured sequence.
 
 **Prompt:**
 
-"Act as a Code Optimization Engineer. Optimize the Crop Nutrient Analysis Python program by reducing repeated statements, improving readability, and making the function reusable."
+"Design a Smart Crop Advisory System step by step. Explain the complete development process, starting from agricultural data collection, preprocessing, feature selection, model training, evaluation, and final crop prediction. Include the technologies required at each stage."
 
 **Generated Output:**
 
-```python
-def analyze_nutrients(n, p, k):
+**Step 1: Data Collection**
 
-    values = (n, p, k)
+Collect agricultural data containing nitrogen, phosphorus, potassium, temperature, humidity, rainfall, and soil pH.
 
-    if any(v < 0 for v in values):
-        raise ValueError("Invalid nutrient values")
+**Step 2: Data Preprocessing**
 
-    avg = sum(values) / len(values)
+Remove missing values, duplicate records, and incorrect data.
 
-    status = (
-        "Low" if avg < 30
-        else "Medium" if avg < 60
-        else "High"
-    )
+**Step 3: Feature Selection**
 
-    return avg, status
-```
+Identify the important soil and environmental features required for crop prediction.
 
-**Applications:**
+**Step 4: Model Training**
 
-1. Software development.
-2. Application performance improvement.
-3. Code maintenance.
-4. Large-scale programming projects.
+Train a Random Forest classification model using the prepared agricultural dataset.
 
-**Benefits:**
+**Step 5: Model Evaluation**
 
-1. Reduces unnecessary code.
-2. Improves readability.
-3. Increases code reusability.
-4. Makes maintenance easier.
+Evaluate the model using accuracy, precision, recall, and F1-score.
 
-### 7. Time Complexity Analysis
+**Step 6: Crop Prediction**
+
+Provide soil and weather information as input to predict a suitable crop.
+
+**Step 7: System Deployment**
+
+Deploy the trained model through a web application so that farmers can access crop recommendations.
+
+### Technique 5 – Role-Based Problem-Solving Prompting
 
 **Definition:**
 
-Time Complexity describes the amount of time an algorithm takes to execute based on the input size.
+Role-Based Problem-Solving Prompting instructs the AI model to solve a problem from a specific technical role while considering practical engineering requirements and limitations.
 
 **Prompt:**
 
-"Act as an Algorithm Analyst. Analyze the time complexity and space complexity of the Crop Nutrient Analysis program. Explain each operation."
+"Act as a Full-Stack AI Developer. Design a complete Smart Crop Advisory System for small and marginal farmers. Provide a system architecture, software requirements, hardware requirements, database design, machine learning workflow, and implementation plan. Consider low internet connectivity, affordability, and mobile accessibility."
 
 **Generated Output:**
 
-| Operation | Time Complexity |
-|---|---|
-| Input collection | O(1) |
-| Average calculation | O(1) |
-| Nutrient classification | O(1) |
-| Total time complexity | O(1) |
-| Auxiliary space complexity | O(1) |
+A Smart Crop Advisory System can be developed using a web-based architecture.
 
-**Explanation:**
+**Software Requirements:**
 
-The program processes only three nutrient values. The average calculation and classification require a fixed number of operations. Therefore, the time complexity is O(1), and the auxiliary space complexity is O(1).
+1. Python
+2. Scikit-learn
+3. Flask
+4. HTML and CSS
+5. MySQL
 
-**Applications:**
+**Hardware Requirements:**
 
-1. Algorithm analysis.
-2. Performance evaluation.
-3. Software optimization.
-4. Comparing programming solutions.
+1. Computer or laptop.
+2. Soil moisture sensor.
+3. Temperature and humidity sensor.
+4. Soil nutrient testing equipment or laboratory data.
 
-**Benefits:**
+**System Architecture:**
 
-1. Helps understand algorithm efficiency.
-2. Identifies unnecessary operations.
-3. Supports better program design.
-4. Helps estimate performance.
+1. Input Layer – Collect soil and weather information.
+2. Processing Layer – Clean and preprocess the data.
+3. Machine Learning Layer – Predict suitable crops.
+4. Application Layer – Display crop recommendations.
+5. Database Layer – Store farmer and agricultural information.
 
-### 8. Unit Test Generation
+**Expected Outcome:**
 
-**Definition:**
+The system provides crop recommendations based on the available agricultural data and helps farmers make informed crop selection decisions.
 
-Unit Testing is a software testing technique used to verify whether individual functions or components produce the expected output for different test cases.
+## STEP 4 – RUN EXPERIMENTS WITH CHATGPT
 
-**Prompt:**
+The same engineering problem is tested using the Base Prompt and the improved prompts.
 
-"Act as a Software Testing Engineer. Generate Python unit test cases for the Crop Nutrient Analysis function. Test Low, Medium, High, and negative input values."
+The generated responses are recorded and compared based on the following factors:
 
-**Generated Output:**
+1. Quality of the response.
+2. Accuracy of the information.
+3. Depth of explanation.
+4. Completeness of the solution.
+5. Practical feasibility.
 
-```python
-import unittest
+## STEP 5 – COMPARISON AND EVALUATION TABLE
 
-def analyze_nutrients(n, p, k):
+### A. Comparison of Base and Improved Prompts
 
-    if min(n, p, k) < 0:
-        raise ValueError("Negative values")
-
-    avg = (n + p + k) / 3
-
-    if avg < 30:
-        return avg, "Low"
-    elif avg < 60:
-        return avg, "Medium"
-    else:
-        return avg, "High"
-
-
-class TestCropAnalysis(unittest.TestCase):
-
-    def test_low(self):
-        self.assertEqual(
-            analyze_nutrients(10, 20, 30)[1], "Low")
-
-    def test_medium(self):
-        self.assertEqual(
-            analyze_nutrients(40, 50, 60)[1], "Medium")
-
-    def test_high(self):
-        self.assertEqual(
-            analyze_nutrients(70, 80, 90)[1], "High")
-
-    def test_negative(self):
-        with self.assertRaises(ValueError):
-            analyze_nutrients(-10, 20, 30)
-
-
-if __name__ == "__main__":
-    unittest.main()
-```
-
-**Expected Output:**
-
-```text
-....
-Ran 4 tests
-
-OK
-```
-
-**Applications:**
-
-1. Software testing.
-2. Program verification.
-3. Error detection.
-4. Application quality assurance.
-
-**Benefits:**
-
-1. Verifies program correctness.
-2. Detects errors early.
-3. Improves software reliability.
-4. Reduces testing effort.
-
-### 9. Multiple AI Tools Comparison
-
-**Definition:**
-
-Multiple AI Tool Comparison is a method of evaluating the responses generated by different AI systems using the same programming prompt.
-
-**Prompt:**
-
-"Generate a Python program for the Crop Nutrient Analysis application. Compare the generated code based on readability, accuracy, debugging support, optimization, and code quality."
-
-**AI Tools Used:**
-
-1. ChatGPT
-2. Google Gemini
-3. Claude AI
-
-**Generated Output:**
-
-| Criteria | ChatGPT | Gemini | Claude |
-|---|---|---|---|
-| Code Generation | To be evaluated | To be evaluated | To be evaluated |
-| Code Readability | To be evaluated | To be evaluated | To be evaluated |
-| Bug Detection | To be evaluated | To be evaluated | To be evaluated |
-| Optimization | To be evaluated | To be evaluated | To be evaluated |
-| Explanation | To be evaluated | To be evaluated | To be evaluated |
-
-**Applications:**
-
-1. Comparing AI-generated code.
-2. Selecting suitable AI tools.
-3. Evaluating programming solutions.
-4. Improving software development.
-
-**Benefits:**
-
-1. Provides different coding approaches.
-2. Helps identify possible errors.
-3. Supports better solution selection.
-4. Improves programming knowledge.
-
-### 10. Manual Coding versus AI-Assisted Coding
-
-| Criteria | Manual Coding | AI-Assisted Coding |
+| Evaluation Criteria | Base Prompt | Improved Prompts |
 |---|---|---|
-| Code Generation | Written by programmer | Generated by AI |
-| Development Time | Usually more | Can be reduced |
-| Debugging | Manual identification | AI-assisted suggestions |
-| Optimization | Programmer's effort | AI recommendations |
-| Learning | Improves coding skills | Helps understand concepts |
-| Accuracy | Depends on programmer | Requires verification |
+| Quality | Basic solution | More structured solution |
+| Accuracy | General information | More specific requirements |
+| Depth | Limited explanation | Detailed explanations |
+| Completeness | Basic workflow | Covers multiple development stages |
+| Feasibility | Limited technical details | Includes technologies and implementation |
 
-**Evaluation:**
+### B. Comparison of Prompting Techniques
 
-Manual coding improves programming knowledge and logical thinking, whereas AI-assisted coding helps generate programs quickly, identify errors, and suggest improvements. Combining both approaches can improve software development.
+| Prompting Technique | Main Output | Effectiveness |
+|---|---|---|
+| Straightforward | Direct technical solution | Good |
+| Few-shot | Example-based solution | Very Good |
+| Persona | Expert-oriented solution | Very Good |
+| Chain of Thought | Step-by-step workflow | Excellent |
+| Role-Based | Complete engineering design | Excellent |
+
+### C. AI Tool Comparison
+
+The same prompts can also be tested in ChatGPT, Google Gemini, and Claude.
+
+| AI Tool | Quality | Accuracy | Depth |
+|---|---|---|---|
+| ChatGPT | To be evaluated | To be evaluated | To be evaluated |
+| Google Gemini | To be evaluated | To be evaluated | To be evaluated |
+| Claude | To be evaluated | To be evaluated | To be evaluated |
+
+## STEP 6 – ANALYSIS AND OBSERVATIONS
+
+**1. How does prompt clarity impact response quality?**
+
+Clear prompts provide better instructions to AI models. They help generate relevant, organized, and detailed responses.
+
+**2. Do improved prompts provide better results than base prompts?**
+
+Yes. Improved prompts generally provide more detailed and structured responses because they include specific requirements, expected outputs, and additional context.
+
+**3. Are there situations where base prompts work equally well?**
+
+Yes. Base prompts are suitable for simple questions, definitions, and general explanations where detailed instructions are not necessary.
+
+**4. Which prompting technique is more effective for engineering problems?**
+
+Step-by-step prompting and Role-Based Problem-Solving Prompting are useful for complex engineering problems because they help organize technical requirements and implementation steps.
+
+## STEP 7 – FINAL SELECTED PROMPTING TECHNIQUE
+
+**Selected Technique: Role-Based Problem-Solving Prompting**
+
+**Reason for Selection:**
+
+Role-Based Problem-Solving Prompting is selected because it generates a practical engineering solution by considering the technical requirements, software, hardware, system architecture, and implementation process.
+
+### Refined / Final Prompt
+
+"Act as an expert AI and Agricultural Data Scientist. Develop a complete Smart Crop Advisory System for small and marginal farmers using Machine Learning.
+
+The system must analyze nitrogen, phosphorus, potassium, soil pH, temperature, humidity, and rainfall to recommend suitable crops.
+
+Include:
+
+1. Project architecture and workflow.
+2. Dataset collection and preprocessing.
+3. Suitable machine learning algorithms.
+4. Model training and evaluation.
+5. Python implementation.
+6. Database and web application development.
+7. User-friendly dashboard.
+8. Engineering feasibility and limitations.
+9. Expected benefits and future improvements.
+
+Ensure the solution is affordable, scalable, easy to use, and suitable for real-world agricultural applications."
+
+## STEP 8 – ENGINEERING VALIDATION
+
+The proposed system should be validated before real-world implementation.
+
+| Validation Parameter | Validation Method |
+|---|---|
+| Prediction Accuracy | Test the model using unseen agricultural data |
+| Data Quality | Check missing values and incorrect records |
+| Model Performance | Evaluate precision, recall, and F1-score |
+| System Functionality | Test input and crop recommendation modules |
+| Usability | Test the application with sample users |
+| Reliability | Test different soil and weather conditions |
+
+**Expected Validation Outcome:**
+
+The system should provide reliable crop recommendations when tested with valid agricultural data. The predictions must be checked against agricultural references and expert knowledge before providing recommendations to farmers.
 
 ## CONCLUSION
 
-In this experiment, the Persona Pattern was applied to AI-assisted programming and debugging using the Smart Crop Advisory System. Python, C, and Java programs were generated using different AI tools. The generated programs were analyzed for possible bugs, optimized, and tested using unit test cases. Time complexity and manual coding versus AI-assisted coding were also compared.
+In this experiment, different prompting techniques were applied to the Smart Crop Advisory System engineering problem. The generated responses were compared based on quality, accuracy, depth, completeness, clarity, and feasibility.
 
-The experiment demonstrated that AI tools can support programming, debugging, optimization, and software testing while improving development efficiency.
+The experiment demonstrates that improving prompt structure and providing sufficient context can improve the usefulness of AI-generated engineering solutions. Role-Based Problem-Solving Prompting was selected as the final technique because it provides a comprehensive engineering development approach.
 
 ## RESULT
 
-Thus, the AI-assisted programming and debugging experiment was successfully performed by generating Python, C, and Java programs, identifying bugs, optimizing code, analyzing complexity, generating unit tests, and comparing multiple AI tools.
+Thus, different prompting techniques were successfully applied to the selected engineering problem, and their effectiveness was compared and evaluated through response analysis.
